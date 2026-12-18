@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A collection of my original painting photos, sketches and work in progress.">
+  <title>Gallery | Gisele's Painting Journal</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap masthead">
+      <a href="index.html" class="brand"><span>Gisele's</span><span>Painting Journal</span></a>
+      <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="journal.html">Painting journal</a><a href="gallery.html" aria-current="page">Gallery</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+
+    <section class="page-heading">
+      <p class="eyebrow">Selected work</p>
+      <h1>My gallery<span>.</span></h1>
+      <p class="intro">A collection of my paintings and the little steps that bring them to life. Select any image to see it in more detail.</p>
+    </section>
+    <section class="gallery-grid" aria-label="Painting photographs">
+      <figure><a class="art-link" href="assets/images/portrait-painting.webp" aria-label="View Bringing Memories Back to Life — Finished portrait in full size"><img src="assets/images/portrait-painting.webp" alt="Finished portrait of my mother and me as a child in an ornate golden frame" loading="lazy"><span class="expand" aria-hidden="true">↗</span></a><figcaption><strong>Bringing Memories Back to Life</strong><span>Finished portrait</span></figcaption></figure><figure><a class="art-link" href="assets/images/nature-painting.webp" aria-label="View Finding beauty in nature — Later painting in full size"><img src="assets/images/nature-painting.webp" alt="Later painting with a hand, small red fruit, and cloud-filled sky" loading="lazy"><span class="expand" aria-hidden="true">↗</span></a><figcaption><strong>Finding beauty in nature</strong><span>Later painting</span></figcaption></figure><figure><a class="art-link" href="assets/images/portrait-reference.webp" aria-label="View My mother and me — Reference photograph in full size"><img src="assets/images/portrait-reference.webp" alt="Original childhood photo of my mother and me against patterned wallpaper" loading="lazy"><span class="expand" aria-hidden="true">↗</span></a><figcaption><strong>My mother and me</strong><span>Reference photograph</span></figcaption></figure><figure><a class="art-link" href="assets/images/portrait-sketch.webp" aria-label="View Portrait study — Sketch in full size"><img src="assets/images/portrait-sketch.webp" alt="Pencil outlines of my mother and me on canvas" loading="lazy"><span class="expand" aria-hidden="true">↗</span></a><figcaption><strong>Portrait study</strong><span>Sketch</span></figcaption></figure><figure><a class="art-link" href="assets/images/portrait-color.webp" aria-label="View Portrait study — Color in progress in full size"><img src="assets/images/portrait-color.webp" alt="Partially painted portrait with colorful patterned fabric" loading="lazy"><span class="expand" aria-hidden="true">↗</span></a><figcaption><strong>Portrait study</strong><span>Color in progress</span></figcaption></figure><figure><a class="art-link" href="assets/images/nature-sketch.webp" aria-label="View Nature study — Sketch in full size"><img src="assets/images/nature-sketch.webp" alt="Blank canvas with pencil sketch of a hand and fruit" loading="lazy"><span class="expand" aria-hidden="true">↗</span></a><figcaption><strong>Nature study</strong><span>Sketch</span></figcaption></figure><figure><a class="art-link" href="assets/images/nature-color.webp" aria-label="View Nature study — Color in progress in full size"><img src="assets/images/nature-color.webp" alt="Early layer of the fruit painting on easel" loading="lazy"><span class="expand" aria-hidden="true">↗</span></a><figcaption><strong>Nature study</strong><span>Color in progress</span></figcaption></figure>
+    </section>
+    <dialog aria-label="Enlarged artwork">
+      <div class="dialog-top"><p>Artwork preview</p><button type="button" aria-label="Close artwork preview">Close ×</button></div>
+      <img alt="">
+      <p class="dialog-caption"></p>
+    </dialog>
+    <div class="end-note"><h2>Every painting has a story.</h2><a class="text-link" href="journal.html">Read my journal →</a></div>
+
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div><b>Gisele's Painting Journal</b><p>A personal blog about painting, creativity and everyday beauty.</p></div>
+      <p>Created by Gisele Mulamba · 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    // Open a larger image without leaving the gallery.
+    const dialog = document.querySelector("dialog");
+    const preview = dialog.querySelector("img");
+    const caption = dialog.querySelector(".dialog-caption");
+    if (typeof dialog.showModal === "function") {
+      document.querySelectorAll(".art-link").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          preview.src = link.href;
+          preview.alt = link.querySelector("img").alt;
+          caption.textContent = link.closest("figure").querySelector("figcaption").innerText.replace(/\n/g, " — ");
+          dialog.showModal();
+        });
+      });
+      dialog.querySelector("button").addEventListener("click", function () {
+        dialog.close();
+      });
+      dialog.addEventListener("click", function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+    }
+  </script>
+</body>
+</html>
